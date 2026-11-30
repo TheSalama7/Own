@@ -59,26 +59,8 @@
         .top-row {
             width: 100%;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: flex-start;
-        }
-
-        /* Hamburger Menu */
-        .menu-btn {
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            background: none;
-            border: none;
-            padding: 10px;
-            z-index: 10;
-        }
-        .menu-btn div {
-            width: 30px;
-            height: 3px;
-            background-color: var(--text-color);
-            transition: 0.3s;
         }
 
         /* Quotes Box */
@@ -161,43 +143,6 @@
             user-select: none;
             cursor: pointer;
             min-width: 12rem;
-        }
-
-        /* --- Sidebar Navigation --- */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 280px;
-            height: 100%;
-            background-color: #121214;
-            box-shadow: 5px 0 15px rgba(0,0,0,0.7);
-            transform: translateX(-100%);
-            transition: transform 0.4s cubic-bezier(0.77,0.2,0.05,1.0);
-            z-index: 5;
-            padding: 6rem 2rem 2rem 2rem;
-            box-sizing: border-box;
-        }
-        .sidebar.open {
-            transform: translateX(0);
-        }
-        .sidebar h3 {
-            border-bottom: 1px solid #29292e;
-            padding-bottom: 0.5rem;
-            color: var(--accent-color);
-            margin-bottom: 1rem;
-        }
-        .vault-item {
-            display: block;
-            margin: 1.2rem 0;
-            color: #cccccc;
-            text-decoration: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-        .vault-item:hover {
-            color: var(--accent-color);
         }
 
         /* --- Overlay Modals --- */
@@ -385,7 +330,7 @@
         /* Responsive Adjustments */
         @media (max-width: 600px) {
             .main-container { padding: 1.2rem; }
-            .quote-box { max-width: 68%; font-size: 0.78rem; padding: 6px 10px; min-height: 3.8rem; }
+            .quote-box { max-width: 85%; font-size: 0.78rem; padding: 6px 10px; min-height: 3.8rem; }
             .truth-btn { padding: 1rem 2rem; font-size: 1.15rem; letter-spacing: 2px; }
             .socials-box { gap: 1.5rem; margin-bottom: 2.5rem; }
             .latin-text { bottom: 0.6rem; left: 50%; transform: translateX(-50%); text-align: center; font-size: 0.7rem; width: 100%; }
@@ -415,11 +360,6 @@
     <div class="main-container" id="app-content">
         
         <div class="top-row">
-            <button class="menu-btn" onclick="toggleSidebar(event)">
-                <div></div>
-                <div></div>
-                <div></div>
-            </button>
             <div class="quote-box" id="quote-display"></div>
         </div>
 
@@ -433,18 +373,6 @@
         </div>
 
         <div class="latin-text" id="latin-display" onclick="registerLatinClick()"></div>
-    </div>
-
-    <!-- SIDEBAR NAVIGATION -->
-    <div id="sidebar" class="sidebar">
-        <h3>Hidden Vault</h3>
-        <div class="vault-item" onclick="accessVault('book1', true)">Book-1</div>
-        <div class="vault-item" onclick="accessVault('book2', true)">Book-2</div>
-        <div class="vault-item" onclick="accessVault('book3', true)">Book-3</div>
-        <div class="vault-item" onclick="accessVault('book4', true)">Book-4</div>
-        <div class="vault-item" onclick="accessVault('napoleon', false)">Napoleon the Great</div>
-        <div class="vault-item" onclick="accessVault('cia_rr1', true)">Cia RR-1</div>
-        <div class="vault-item" onclick="accessVault('french', false)">The French</div>
     </div>
 
     <!-- THE TRUTH SCREEN -->
@@ -480,7 +408,7 @@
                 <h4>🌐 Global Visitor IP Database (Supabase)</h4>
                 <button class="owner-btn" onclick="loadVisitorLogs()">REFRESH GLOBAL LOGS</button>
                 <div id="visitor-log-table" style="margin-top:0.8rem; max-height:220px; overflow-y:auto; background:#000; padding:8px; border:1px solid #1a3a22;">
-                    <em>Click button to load live visitor IP records...</em>
+                    <em>Click button to load live visitor IP records (requires SELECT policy)...</em>
                 </div>
             </div>
 
@@ -600,7 +528,7 @@
                 .limit(25);
 
             if (error || !data) {
-                tableContainer.innerHTML = `<span style="color:#ff3333;">Failed to load logs: ${error ? error.message : 'No data'}</span>`;
+                tableContainer.innerHTML = `<span style="color:#ff3333;">Failed to load logs (if SELECT policy is disabled for privacy, view logs directly in Supabase Dashboard).</span>`;
                 return;
             }
 
@@ -634,17 +562,6 @@
             html += '</table>';
             tableContainer.innerHTML = html;
         }
-
-        // --- VAULT OBFUSCATION REGISTRY ---
-        const vaultRegistry = {
-            book1: "aHR0cHM6Ly9pYTgwMDUwMi51cy5hcmNoaXZlLm9yZy82L2l0ZW1zL3RoZS1hbmFyY2h5LWJ5LXdpbGxpYW0tZGFscnltcGxlL1RoZSUyMEFuYXJjaHklMjBCeSUyMFdpbGxpYW0lMjBEYWxyeW1wbGUucGRm",
-            book2: "aHR0cHM6Ly9pYTkwMzIwMi51cy5hcmNoaXZlLm9yZy80L2l0ZW1zL2luZmFudHJ5LWF0dGFja3MvSW5mYW50cnklMjBBdHRhY2tzX3RleHQucGRm",
-            book3: "aHR0cHM6Ly9wZGZzLnNlbWFudGljc2Nob2xhci5vcmcvOTA4Ny85M2M4NDA1N2M4MWY5ODRmNDYzZTE0NzQ0NjY2M2FiMTcyMzgucGRm",
-            book4: "aHR0cHM6Ly9pYTkwMjgwNC51cy5hcmNoaXZlLm9yZy8zNS9pdGVtcy9qb3NlcGgtZ29lYmJlbHMtYXJjaGl2ZS9Eci4lMjBKb3NlcGglMjBHb2ViYmVscyUyMEFydGljbGVzJTIwYW5kJTIwU3BlZWNoZXMlMjAtJTIwMTkyNy0xOTQ1JTIwLSUyMEpvc2VwaCUyMEdvZWJiZWxzLnBkZg==",
-            napoleon: "aHR0cHM6Ly9hdmFsb25saWJyYXJ5Lm5ldC9lYm9va3MvTG91aXMlMjBBbnRvaW5lJTIwRmF1dmVsZXQlMjBkZSUyMEJvdXJyaWVubmUlMjAtJTIwTWVtb2lycyUyMG9mJTIwTmFwb2xlb24lMjBCb25hcGFydGUucGRm",
-            cia_rr1: "aHR0cHM6Ly9hcmNoaXZlLm9yZy9kZXRhaWxzL2NpYS1yZWFkaW5ncm9vbS1kb2N1bWVudC1jaWEtcmRwNzgtMDA5MTVyMDAwNzAwMTIwMDAyLTkvcGFnZS9uMy9tb2RlLzJ1cA==",
-            french: "aHR0cHM6Ly90aGVwZXJmZWN0ZnJlbmNoLmNvbS93cC1jb250ZW50L3VwbG9hZHMvMjAyNC8wNC9UaGUtQ29tcGxldGUtRnJlbmNoLVNlbGYtU3R1ZHktR3VpZGUucGRm"
-        };
 
         // SHA-256 Cryptographic Engine
         async function sha256(message) {
@@ -785,34 +702,6 @@
             checkBanState();
         }
 
-        // --- VAULT ACCESS HANDLER ---
-        async function accessVault(key, requiresAuth) {
-            if (checkBanState()) return;
-
-            if (requiresAuth) {
-                const pass = prompt('SECURITY CHECK: Enter Clearance Password to Access Vault:');
-                if (!pass) return;
-
-                const hashedInput = await sha256(pass);
-                const targetHash = await getOwnerHash();
-
-                if (hashedInput !== targetHash) {
-                    alert('ACCESS DENIED: Invalid Security Credentials.');
-                    incrementFailedAttempt();
-                    return;
-                }
-            }
-
-            const encoded = vaultRegistry[key];
-            if (encoded) {
-                const targetUrl = atob(encoded);
-                logSystemEvent(`VAULT ACCESS: Accessed vault document [${key}]`);
-                window.open(targetUrl, '_blank');
-            } else {
-                alert('ERROR: Vault asset reference corrupted.');
-            }
-        }
-
         // --- LATIN CLICK & OWNER CONTROL TRIGGER ---
         function registerLatinClick() {
             latinClickCount++;
@@ -927,14 +816,12 @@
 
             logSystemEvent('USER ACTION: Opened "THE TRUTH" telemetry layer.');
 
-            // Clear previous values
             const fieldIds = ['data-ip', 'data-loc', 'data-weather', 'data-isp', 'data-screen', 'data-os', 'data-lang', 'data-cores', 'data-ram', 'data-battery', 'data-timezone', 'data-nettype', 'data-touch'];
             fieldIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = '';
             });
 
-            // Gather local telemetry
             const screenRes = `${window.screen.width} x ${window.screen.height} (${window.devicePixelRatio}x DPI)`;
             const os = navigator.platform || 'Unknown OS';
             const lang = navigator.language || 'en-US';
@@ -960,7 +847,6 @@
                 location = `${geo.city || ''}, ${geo.region || ''}, ${geo.country_name || ''}`;
                 isp = geo.org || isp;
 
-                // --- WEATHER FIX: Request plain format 3 and validate response ---
                 if (geo.city) {
                     try {
                         const w = await fetch(`https://wttr.in/${encodeURIComponent(geo.city)}?format=3`).then(r => r.text());
@@ -971,7 +857,6 @@
                 }
             } catch(e) {}
 
-            // Sequence Typewriters
             await typeWriterAsync(`IP ADDRESS: ${ip}`, 'data-ip', 25);
             await typeWriterAsync(`LOCATION: ${location}`, 'data-loc', 25);
             await typeWriterAsync(`ENVIRONMENT WEATHER: ${weather}`, 'data-weather', 25);
@@ -989,21 +874,6 @@
 
         document.getElementById('truth-close').addEventListener('click', () => {
             document.getElementById('truth-screen').classList.remove('active');
-        });
-
-        // --- SIDEBAR TOGGLE & OUTSIDE CLICK ---
-        function toggleSidebar(e) {
-            e.stopPropagation();
-            const sidebar = document.getElementById('sidebar');
-            sidebar.classList.toggle('open');
-        }
-
-        document.addEventListener('click', (e) => {
-            const sidebar = document.getElementById('sidebar');
-            const menuBtn = document.querySelector('.menu-btn');
-            if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
-                sidebar.classList.remove('open');
-            }
         });
 
         // --- MATRIX RAIN EFFECT ---
